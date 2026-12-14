@@ -68,8 +68,15 @@ export default function NutritionPage() {
     }
   }
 
+  const hasNegativeValue = (values: typeof emptyForm) =>
+    [values.calories, values.protein, values.carbs, values.fat].some((value) => value !== '' && Number(value) < 0)
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (hasNegativeValue(form)) {
+      setError('Calories, protein, carbs, and fat must be 0 or greater')
+      return
+    }
     if (await addEntry(form)) setForm(emptyForm)
   }
 
