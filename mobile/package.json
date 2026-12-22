@@ -21,13 +21,14 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "typecheck": "tsc --noEmit"
   },
   "private": true,
   "overrides": {
     "glob@^13.0.0": "^14.0.2",
-    "minimatch@^10.0.0": "^11.0.1"
+    "minimatch@^10.0.0": "^11.0.1",
+    "plist": "^5.0.1"
   }
 }
