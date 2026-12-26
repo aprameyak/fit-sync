@@ -12,6 +12,12 @@ interface Message {
   timestamp: Date
 }
 
+const SUGGESTIONS = [
+  'Plan a 3-day workout week',
+  'What should I eat after training?',
+  'How do I improve my squat form?',
+]
+
 interface ChatInterfaceProps {
   userContext?: {
     name?: string
@@ -197,6 +203,20 @@ export default function ChatInterface({ userContext }: Readonly<ChatInterfacePro
 
       {/* Input */}
       <div className="p-4 border-t border-gray-200">
+        {messages.length === 1 && (
+          <div className="flex flex-wrap gap-2 mb-3">
+            {SUGGESTIONS.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => setInputMessage(suggestion)}
+                className="px-3 py-1 text-sm text-gray-700 border border-gray-200 rounded-full hover:bg-gray-100"
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="flex space-x-2">
           <textarea
             value={inputMessage}
