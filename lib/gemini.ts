@@ -22,7 +22,7 @@ export async function chatWithGemini(
     const chat = model.startChat({
       history: conversationHistory,
       generationConfig: {
-        maxOutputTokens: 1000,
+        maxOutputTokens: 8192,
         temperature: 0.7,
       },
     })
