@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Send, Bot, User, Loader2 } from 'lucide-react'
-import { Part } from '@google/generative-ai'
+import type { GeminiHistoryPart } from '@/lib/llm'
 
 interface Message {
   id: string
@@ -67,7 +67,7 @@ export default function ChatInterface({ userContext }: Readonly<ChatInterfacePro
 
     try {
       // Convert messages to Gemini format
-      const conversationHistory: Array<{ role: 'user' | 'model'; parts: Part[] }> = []
+      const conversationHistory: GeminiHistoryPart[] = []
       
       // Add previous messages to history (skip the welcome message)
       for (let i = 1; i < messages.length; i++) {
