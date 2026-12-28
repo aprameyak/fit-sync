@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { chatWithGemini, getFitnessAdvice } from '@/lib/gemini'
+import { chatWithLlm, getFitnessAdvice } from '@/lib/llm'
 import { getUserId, unauthorized } from '@/lib/session'
 
 export async function POST(request: NextRequest) {
@@ -7,15 +7,6 @@ export async function POST(request: NextRequest) {
 
   try {
     const { message, userContext, conversationHistory } = await request.json()
-
-    const apiKey = process.env.GEMINI_API_KEY
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: 'Gemini API key not configured' },
-        { status: 500 }
-      )
-    }
 
     if (!message || typeof message !== 'string') {
       return NextResponse.json(
@@ -26,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     // If user context is provided, use fitness advice function
     if (userContext) {
-      const result = await getFitnessAdvice(apiKey, userContext, message)
+      const result = await getFitnessAdvice(userContext, message)
       
       if (!result.success) {
         return NextResponse.json(
@@ -42,7 +33,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Otherwise, use regular chat
-    const result = await chatWithGemini(apiKey, message, conversationHistory)
+    const result = await chatWithLlm(message, conversationHistory)
     
     if (!result.success) {
       return NextResponse.json(
