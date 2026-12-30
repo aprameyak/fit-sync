@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://fitsync.com',
+    url: 'https://fitsync.aprameyakannan.com',
     title: 'FitSync',
     description: 'Modern fitness tracking and workout management',
     siteName: 'FitSync'

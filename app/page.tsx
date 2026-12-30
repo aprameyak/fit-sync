@@ -1,13 +1,25 @@
-'use client'
-
 import { Button } from '@/components/ui/button'
 import { Activity, Dumbbell, Bot } from 'lucide-react'
 import Link from 'next/link'
+
+export const metadata = { alternates: { canonical: "https://fitsync.aprameyakannan.com/" } };
 
 export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "FitSync",
+            url: "https://fitsync.aprameyakannan.com/",
+            description: "Track workouts and manage fitness routines.",
+          }),
+        }}
+      />
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 py-4">
