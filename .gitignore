@@ -40,3 +40,7 @@ next-env.d.ts
 /prisma/migrations/
 .open-next
 .wrangler
+
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
