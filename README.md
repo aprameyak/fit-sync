@@ -63,7 +63,7 @@ There are no automated tests. CI (`.github/workflows/ci.yml`) runs `npm run buil
 - `middleware.ts` requires a session for the dashboard, nutrition, progress, profile, and chat pages.
 - `lib/session.ts` resolves the current user from either a NextAuth session cookie (web) or a `Bearer` token (mobile). The mobile app gets its token from `app/api/mobile/login` and stores it with `expo-secure-store`.
 - `lib/fitness.ts` contains the BMR/TDEE math and food presets. `lib/weight.ts` syncs the latest logged weight back to the user profile and target weight goal.
-- `lib/gemini.ts` wraps the Gemini chat calls used by `app/api/chat`.
+- `lib/llm.ts` wraps the Gemini chat calls used by `app/api/chat`.
 - `prisma/schema.prisma` defines the data model.
 
 ## Project structure
